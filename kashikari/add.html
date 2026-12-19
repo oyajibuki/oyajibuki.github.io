@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!-- 未公開（2026-12-15）。アプリの「記録を相手に渡す」のリンク先。アプリを出す前に公開が必要。APP_STORE_URL は App Store のURLが決まったら入れる。公開するときにこのコメントを消す -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>カシカリ帳 — 記録が届いています</title>
+  <link rel="stylesheet" href="/common.css">
+  <style>
+    .app-icon img { width:100%; height:100%; border-radius:14px; }
+    .updated { color:#999; font-size:0.85rem; margin-top:-4px; }
+    h2.policy { font-size:1.05rem; margin-top:2em; }
+    ul.policy { padding-left:1.2em; }
+    ul.policy li { margin-bottom:6px; }
+    .sub-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+    .sub-links a { background:#f0f0f0; color:#333 !important; padding:9px 18px; border-radius:10px; font-size:0.85rem; font-weight:600; text-decoration:none; }
+    .sub-links a:hover { background:#e0e0e0; }
+    .contact-box { background:#f7f7f8; border-radius:12px; padding:18px; margin-top:8px; }
+    .contact-link { display:inline-block; background:#c24f25; color:#fff !important; padding:11px 22px; border-radius:10px; font-weight:600; text-decoration:none; }
+    .reply-note { font-size:0.85rem; color:#666; margin-top:12px; }
+    .mailto { font-size:0.85rem; color:#666; margin-top:4px; }
+    .faq-item { padding:16px 0; border-bottom:1px solid #eee; }
+    .faq-item:last-child { border-bottom:none; }
+    .faq-item h3 { font-size:0.98rem; margin:0 0 6px; }
+    .faq-item p { font-size:0.9rem; color:#555; margin:0; }
+      .rec { background:#f7f7f8; border-radius:16px; padding:22px; margin:18px 0; text-align:center; }
+    .rec .who { font-size:0.95rem; color:#555; margin:0; }
+    .rec .what { font-size:2rem; font-weight:700; margin:6px 0; overflow-wrap:anywhere; }
+    .rec .sub { font-size:0.85rem; color:#666; margin:2px 0; }
+    .btn { display:block; text-align:center; padding:14px; border-radius:12px; font-weight:700; text-decoration:none; margin-top:10px; background:#c24f25; color:#fff !important; }
+    .btn.second { background:#f0f0f0; color:#333 !important; }
+    [hidden] { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-header">
+    <div class="app-icon"><img src="/kashikari/icon.png" alt="カシカリ帳"></div>
+    <div>
+      <h1>カシカリ帳</h1>
+      <p class="app-tagline">お金と物の貸し借りを忘れない記録帳</p>
+    </div>
+  </div>
+
+  <div id="ok" hidden>
+    <h2>記録が届いています</h2>
+    <div class="rec">
+      <p class="who" id="who"></p>
+      <p class="what" id="what"></p>
+      <p class="sub" id="group"></p>
+      <p class="sub" id="date"></p>
+      <p class="sub" id="due"></p>
+      <p class="sub" id="state"></p>
+    </div>
+    <a class="btn" id="open">カシカリ帳で開く</a>
+    <a class="btn second" id="store" hidden>App Store で手に入れる</a>
+    <p class="reply-note">アプリを入れたあとに、もう一度このページの「カシカリ帳で開く」を押してください。開いても、アプリで「入れる」を押すまで保存されません。</p>
+    <p class="reply-note">この内容はあなたの端末の中だけで表示しています。サイトには送られません。覚えがないときは、そのまま閉じてください。</p>
+  </div>
+  <div id="ng" hidden>
+    <h2>記録を読み取れませんでした</h2>
+    <p>リンクが途中で切れているようです。送ってくれた人に、もう一度送ってもらってください。</p>
+  </div>
+  <noscript><p>このページを見るには、ブラウザの JavaScript をオンにしてください。</p></noscript>
+
+  <div class="sub-links">
+    <a href="/kashikari/">紹介ページ</a>
+    <a href="/kashikari/support.html">サポート</a>
+    <a href="/kashikari/privacy.html">プライバシーポリシー</a>
+    <a href="/kashikari/terms.html">利用規約</a>
+  </div>
+
+  <script>
+    const APP_STORE_URL = "";   // 例：https://apps.apple.com/jp/app/id…（決まったら入れる。空の間はボタンを出さない）
+    function show() {
+      const $ = id => document.getElementById(id);
+      const code = location.hash.slice(1);
+      let r = null;
+      try {
+        if (!/^[A-Za-z0-9_-]{1,4000}$/.test(code)) throw 0;
+        const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+        r = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+        if (r.v !== 1 || typeof r.s !== "string" || !r.s) throw 0;
+      } catch (e) { r = null; }
+      $("ok").hidden = !r; $("ng").hidden = !!r;
+      if (!r) return;
+      const day = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? `${+m[1]}年${+m[2]}月${+m[3]}日` : ""; };
+      const yen = n => Number(n).toLocaleString("ja-JP") + "円";
+      const lent = r.d === "lent";   // 送った人から見て貸した ＝ 見ている人は借りた
+      $("who").textContent = `${r.s}さん${lent ? "から借りた" : "に貸した"}`;
+      $("what").textContent = r.k === "money" ? yen(r.a) : String(r.t);
+      $("group").textContent = r.g || "";
+      $("date").textContent = day(r.o) ? `${lent ? "借りた日" : "貸した日"}：${day(r.o)}` : "";
+      $("due").textContent = day(r.u) ? `約束の日：${day(r.u)}` : "";
+      $("state").textContent = r.x ? "済み" : (r.p > 0 ? `${yen(r.p)} 返済ずみ` : "");
+      $("open").href = "kashikari://add#" + code;
+      if (APP_STORE_URL) { $("store").href = APP_STORE_URL; $("store").hidden = false; }
+    }
+    show(); addEventListener("hashchange", show);
+  </script>
+</body>
+</html>
