@@ -3,40 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>運動クエスト — サポートページ</title>
+  <title>運動クエスト — サポート</title>
   <link rel="stylesheet" href="/common.css">
+  <style>
+    .app-icon img { width:100%; height:100%; border-radius:14px; }
+    .contact-box { background:#f7f7f8; border-radius:12px; padding:18px; margin-top:8px; }
+    .contact-link { display:inline-block; background:#007aff; color:#fff !important; padding:11px 22px; border-radius:10px; font-weight:600; text-decoration:none; }
+    .reply-note { font-size:0.85rem; color:#666; margin-top:12px; }
+    .faq-item { padding:16px 0; border-bottom:1px solid #eee; margin:0; }
+    .faq-item:last-of-type { border-bottom:none; }
+    .faq-item h3 { font-size:0.98rem; margin:0 0 6px; }
+    .faq-item p, .faq-item li { font-size:0.9rem; color:#555; }
+    .faq-item p { margin:0 0 6px; }
+    .faq-item ul { margin:4px 0 8px; padding-left:1.2em; }
+    .sub-links { display:flex; gap:10px; flex-wrap:wrap; margin-top:24px; }
+    .sub-links a { background:#f0f0f0; color:#333 !important; padding:9px 18px; border-radius:10px; font-size:0.85rem; font-weight:600; text-decoration:none; }
+    .note { background:#f5f5f7; border-radius:12px; padding:14px 16px; margin-top:16px; font-size:0.88rem; }
+  </style>
 </head>
 <body>
   <div class="back">← <a href="/">アプリ一覧に戻る</a></div>
+
   <div class="app-header">
-    <div class="app-icon" id="app-icon"></div>
+    <div class="app-icon"><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/32/0d/86320df4-befd-58a0-80f9-d994eff510c2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" alt="運動クエスト"></div>
     <div>
-      <h1>運動クエスト</h1>
+      <h1>運動クエスト サポート</h1>
       <p class="app-tagline">毎日の運動を習慣化するRPG</p>
     </div>
   </div>
-  <a class="btn-appstore" href="https://apps.apple.com/jp/app/%E9%81%8B%E5%8B%95%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88/id6765534901" target="_blank">App Store で開く</a>
-  <hr>
-  <h2>お問い合わせ</h2>
+
+  <a class="btn-appstore" href="https://apps.apple.com/jp/app/%E9%81%8B%E5%8B%95%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88/id6765534901" target="_blank" rel="noopener">App Store で開く</a>
+
+  <h2 style="margin-top:28px;">お問い合わせ</h2>
   <div class="contact-box">
-    <p>ご不明な点・バグ報告・ご要望は以下よりお送りください。</p>
+    <p style="margin:0 0 14px; font-size:0.9rem;">不具合のご報告やご要望は、こちらからご連絡ください。機種名、iOSまたはAndroidのバージョン、起きたことを書いていただけると助かります。</p>
     <a class="contact-link" href="/form/" target="_blank">お問い合わせフォーム</a>
     <p class="reply-note">通常 <strong>1〜3営業日</strong> 以内にご返信いたします。</p>
   </div>
-  <hr>
-  <h2>よくある質問</h2>
+
+  <h2 style="margin-top:28px;">使い方</h2>
   <div class="faq-item">
-    <h2>Q. 記録が消えてしまった</h2>
-    <p>アプリを削除すると記録も削除されます。大切なデータはご注意ください。</p>
+    <h3>1. 運動した日を記録する</h3>
+    <p>記録画面で運動したかどうかを選び、運動の種類と時間を入れて「記録を保存」を押します。種類はタップで追加、長押しで1つ減らせます。体重、メモ、写真も残せます。</p>
   </div>
+
   <div class="faq-item">
-    <h2>Q. 連続日数がリセットされた</h2>
-    <p>1日運動を記録しなかった場合、連続日数が少し減少します。完全リセットではないので引き続き継続しましょう。</p>
+    <h3>2. キャラクターが育つ</h3>
+    <p>運動した日が増えるほど、レベルが上がります。スタミナと筋力は運動すると増え、サボると少し下がります。</p>
   </div>
-  <hr>
-  <footer><p>運動クエスト &nbsp;·&nbsp; <a href="/">アプリ一覧</a> &nbsp;·&nbsp; <a href="/form/">お問い合わせ</a></p></footer>
-  <script>
-    document.getElementById('app-icon').innerHTML = '<img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/32/0d/86320df4-befd-58a0-80f9-d994eff510c2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg" alt="">';
-  </script>
+
+  <div class="faq-item">
+    <h3>3. カレンダーで振り返る</h3>
+    <p>運動した日とサボった日が、月ごとに見られます。</p>
+  </div>
+
+  <h2 style="margin-top:28px;">よくある質問</h2>
+  <div class="faq-item">
+    <h3>Q. 連続日数が減りました</h3>
+    <p>サボった日を記録すると、連続日数は0には戻らず、1日分だけ減ります。<strong>何も記録しなかった日があると、そこで途切れます。</strong>運動できなかった日も、サボったと記録しておくのがおすすめです。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 過去の日の記録を直したい</h3>
+    <p>無料で記録と修正ができるのは、今日の分だけです。過去の日の追加と編集は、プレミアムの機能です。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. プレミアムで何ができますか？</h3>
+    <p>毎日の運動と体重の記録、レベル、カレンダーは無料です。プレミアムにすると、次の機能が使えます。</p><ul><li>運動時間と体の記録のグラフ</li><li>BMI・体脂肪率・筋肉量・心拍・歩数の記録</li><li>過去の日の記録の追加と編集</li><li>運動の種目と、1日の目標時間の変更</li><li>記録の書き出しと読み込み</li><li>iCloud同期（iOS版のみ）</li></ul><p>月額・年額・買い切りから選べます。価格は購入画面に表示されます。広告は表示しません。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 記録した内容はどこかに送信されますか？</h3>
+    <p>開発者に送信されることはありません。記録と写真は、お使いの端末の中に保存されます。iCloud同期や端末のバックアップを使う場合は、ご自身のアカウントにも保存されます。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 記録が消えてしまった・機種変更したい</h3>
+    <p>アプリを削除すると、端末内の記録と写真も消えます。開発者が復旧することはできません。</p><ul><li><strong>iOS版：</strong>プレミアムのiCloud同期を有効にしておくと、同じApple Accountの端末で記録を引き継げます。写真は同期しません。</li><li><strong>Android版：</strong>端末のバックアップ（Googleアカウント）が有効なら、新しい端末の初期設定で復元したときに引き継がれることがあります。確実に残したい場合は、プレミアムの「記録を書き出す」でファイルに保存してください。写真は含まれません。</li></ul>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. iPhoneとAndroidの間で記録を移せますか？</h3>
+    <p>プレミアムのバックアップ機能で保存したファイルを、もう一方の端末で読み込めます。読み込む側でもプレミアムが必要です。写真は移せません。すでに記録がある日は、上書きされません。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 通知が来ません</h3>
+    <p>Android版は、設定の「リマインダー」で時刻を選び直し、通知の許可を求められたら「許可」を選んでください。それでも来ない場合は、端末の設定をご確認ください。</p><ul><li><strong>iOS版：</strong>「設定」→「通知」→「運動クエスト」で、通知が許可されているか</li><li><strong>Android版：</strong>「設定」→「アプリ」→「運動クエスト」→「通知」で、通知が許可されているか（項目の名前は機種によって違います）</li></ul><p>Android版では、端末の省電力の働きで、通知が設定した時刻より遅れることがあります。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 購入したのに反映されません・機種変更しました</h3>
+    <p>プレミアムの購入画面（Android版は設定にもあります）の「購入を復元する」をお試しください。iOS版は購入したときと同じApple Account、Android版は同じGoogleアカウントでサインインしている必要があります。</p><p>iOS版で購入したプレミアムをAndroid版で使うことや、その逆はできません。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 解約したい</h3>
+    <ul><li><strong>iOS版：</strong>iOSの「設定」→ ご自身の名前 →「サブスクリプション」から解約できます。更新を止めるには、期間が終わる24時間前までに解約してください。</li><li><strong>Android版：</strong>Google Playアプリの右上のプロフィール →「お支払いと定期購入」→「定期購入」から解約できます。更新を止めるには、次の更新日より前に解約してください。</li></ul><p>アプリを削除しただけでは解約されません。解約しても、端末内の記録は消えません。買い切りは自動更新がないので、解約の必要はありません。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 返金してほしい</h3>
+    <p>返金は、購入したストア（AppleまたはGoogle）の規定に従って行われます。購入したストアにお申し出ください。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. スタミナや筋力は、実際の体力ですか？</h3>
+    <p>ゲーム上の目安で、体力を測った結果ではありません。体調に不安があるときは無理をせず、医療機関にご相談ください。</p>
+  </div>
+
+  <div class="faq-item">
+    <h3>Q. 対応環境は？</h3>
+    <ul><li><strong>iOS版：</strong>対応するiOSのバージョンは、App Storeのページでご確認ください</li><li><strong>Android版：</strong>Android 8.0以降（Android版は公開準備中です）</li></ul>
+  </div>
+
+  <div class="sub-links">
+    <a href="about.html">アプリの紹介</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+    <a href="/">アプリ一覧</a>
+  </div>
 </body>
 </html>
